@@ -1,0 +1,152 @@
+{
+  "passed": 29,
+  "total": 29,
+  "screenshots": "/workspace/work/ai-office-web/tests/screenshots",
+  "checks": [
+    {
+      "label": "로그인 게이트가 먼저 보임",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "앱 화면은 숨겨져 있음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "세션 토큰이 sessionStorage에만 저장됨",
+      "ok": true,
+      "detail": "sessionStorage=yes, localStorage=0 keys"
+    },
+    {
+      "label": "로그인 후 이메일 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "비서실 지시 카드 렌더",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "label": "390px 가로 스크롤 없음 (지시 탭)",
+      "ok": true,
+      "detail": "scrollWidth=390, 넘친 요소=0"
+    },
+    {
+      "label": "채팅방 가로 스크롤 없음",
+      "ok": true,
+      "detail": "scrollWidth=390, 넘친 요소=0"
+    },
+    {
+      "label": "3인 말풍선 구분",
+      "ok": true,
+      "detail": "나 3 · 뮤즈 3 · 피클 1"
+    },
+    {
+      "label": "회의 중계문이 가운데 배지로 접힘",
+      "ok": true,
+      "detail": "배지 2개"
+    },
+    {
+      "label": "1턴 머리말이 아닌 주제 원문 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "배지 문구 형식",
+      "ok": true,
+      "detail": "🤝 회의 2/4 · 피클AI에게 전달 완료"
+    },
+    {
+      "label": "상태줄에 다음 답변 대기 표시",
+      "ok": true,
+      "detail": "메타 뮤즈의 답변을 기다려요 · 회의 3/4"
+    },
+    {
+      "label": "내 말풍선 #FEE500",
+      "ok": true,
+      "detail": "rgb(254, 229, 0)"
+    },
+    {
+      "label": "처음엔 턴 알약 숨김",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "회의 켜면 4·6·8턴 알약 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "기본 4턴 선택",
+      "ok": true,
+      "detail": "4턴"
+    },
+    {
+      "label": "회의 모드 안내·placeholder 변경",
+      "ok": true,
+      "detail": "회의 주제를 적어 주세요"
+    },
+    {
+      "label": "6턴 선택이 sessionStorage에 저장",
+      "ok": true,
+      "detail": "저장값=6"
+    },
+    {
+      "label": "6턴 선택이 안내 문구에 반영",
+      "ok": true,
+      "detail": "메타 뮤즈가 시작해 피클AI와 6턴 회의 · 마지막 답변이 오면 끝나요"
+    },
+    {
+      "label": "보낸 회의 메시지에 회의 1/6 배지",
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "label": "답변 대기 타이핑 표시",
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "label": "메시지 전송 후에도 가로 스크롤 없음",
+      "ok": true,
+      "detail": "scrollWidth=390"
+    },
+    {
+      "label": "정리하면 화면이 비워짐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "되돌리기로 대화 복원",
+      "ok": true,
+      "detail": "말풍선 7개"
+    },
+    {
+      "label": "360px에서도 가로 스크롤 없음",
+      "ok": true,
+      "detail": "scrollWidth=360, 넘친 요소=0"
+    },
+    {
+      "label": "새로고침해도 세션 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "401 응답이면 로그인 화면으로 복귀",
+      "ok": true,
+      "detail": "세션이 만료됐어요. 다시 로그인해 주세요."
+    },
+    {
+      "label": "만료 세션은 지워짐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "콘솔 오류 없음",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
