@@ -237,16 +237,45 @@ def main() -> int:
         results.append(check("정리하면 화면이 비워짐", cleared_empty))
         results.append(check("되돌리기로 대화 복원", restored > 0, f"말풍선 {restored}개"))
 
-        # ── 360px 좁은 화면 · 새로고침 유지 ────────────────────
-        page.set_viewport_size({"width": 360, "height": 780})
-        page.wait_for_timeout(400)
-        narrow = page.evaluate(OVERFLOW_JS)
-        page.screenshot(path=str(out / "07-room-360.png"))
+        # ── 360px 좁은 화면(새 컨텍스트로 정확히 렌더) ──────────
+        session_json = page.evaluate("() => sessionStorage.getItem('ai_office_session')")
+        narrow_context = browser.new_context(
+            viewport={"width": 360, "height": 780},
+            device_scale_factor=2,
+            is_mobile=True,
+            has_touch=True,
+            locale="ko-KR",
+        )
+        narrow_page = narrow_context.new_page()
+        narrow_page.route("**/config.js", lambda route: route.fulfill(
+            content_type="application/javascript", body=config_js))
+        narrow_page.route("https://accounts.google.com/gsi/client", lambda route: route.fulfill(
+            content_type="application/javascript", body=GSI_STUB))
+        narrow_page.goto(args.web, wait_until="networkidle")
+        narrow_page.evaluate(
+            "(s) => sessionStorage.setItem('ai_office_session', s)", session_json)
+        narrow_page.reload(wait_until="networkidle")
+        narrow_page.wait_for_selector("#app-screen", state="visible", timeout=8000)
+        narrow_page.click("#tab-btn-room")
+        narrow_page.wait_for_timeout(800)
+        narrow = narrow_page.evaluate(OVERFLOW_JS)
+        narrow_geometry = narrow_page.evaluate("""() => {
+          const hint = document.querySelector('#room-hint');
+          const composer = document.querySelector('.composer');
+          return {vh: window.innerHeight, hintBottom: Math.round(hint.getBoundingClientRect().bottom),
+                  composerBottom: Math.round(composer.getBoundingClientRect().bottom)};
+        }""")
+        narrow_page.screenshot(path=str(out / "07-room-360.png"))
+        narrow_context.close()
         results.append(check("360px에서도 가로 스크롤 없음",
                              narrow["docScrollWidth"] <= 360 and not narrow["horizontalScroll"],
                              f"scrollWidth={narrow['docScrollWidth']}, 넘친 요소={narrow['offenderCount']}"))
+        results.append(check("360px 입력창·안내줄이 화면 안에 들어옴",
+                             narrow_geometry["composerBottom"] <= narrow_geometry["vh"]
+                             and narrow_geometry["hintBottom"] <= narrow_geometry["vh"],
+                             f"vh={narrow_geometry['vh']}, composerBottom={narrow_geometry['composerBottom']}, hintBottom={narrow_geometry['hintBottom']}"))
 
-        page.set_viewport_size({"width": 390, "height": 844})
+        page.bring_to_front()
         page.reload(wait_until="networkidle")
         page.wait_for_timeout(600)
         results.append(check("새로고침해도 세션 유지", page.is_visible("#app-screen")))
