@@ -379,7 +379,7 @@
       state.feed = (data.items || []).slice();
       sortFeed();
       render();
-      if (state.tab === 'office') ackVisibleOffice();
+      if (state.tab === 'office') ackVisible();
     } catch (err) {
       if (err.message === 'unauthorized') return;
       if (!opts.quiet) {
@@ -561,23 +561,27 @@
 
   let acking = false;
 
-  async function ackVisibleOffice() {
-    if (acking) return;
-    const ids = visibleItems()
-      .filter((item) => !item.meeting_id && !item.acked)
+  // 화면에 실제로 뜬 항목만 확인 처리합니다(서버의 pending 상태는 그대로).
+  function ackVisible() {
+    const items = visibleItems();
+    const ids = items
+      .filter((item) => !item.acked && (state.tab === 'room' || !item.meeting_id))
       .map((item) => item.id);
     if (!ids.length) return;
+    if (acking) return;
     acking = true;
-    try {
-      await api(`${PREFIX}/ack`, { method: 'POST', body: { ids: ids } });
-      state.feed.forEach((item) => {
-        if (ids.indexOf(item.id) !== -1) item.acked = true;
+    api(`${PREFIX}/ack`, { method: 'POST', body: { ids: ids } })
+      .then(() => {
+        state.feed.forEach((item) => {
+          if (ids.indexOf(item.id) !== -1) item.acked = true;
+        });
+      })
+      .catch(() => {
+        /* ack 실패는 화면을 막지 않습니다 (다음 폴링에서 다시 시도) */
+      })
+      .finally(() => {
+        acking = false;
       });
-    } catch (err) {
-      /* ack 실패는 화면을 막지 않습니다 (다음 폴링에서 다시 시도) */
-    } finally {
-      acking = false;
-    }
   }
 
   function scrollToBottom(instant) {
